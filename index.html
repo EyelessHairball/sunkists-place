@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sunkist's Place</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@latest/ol.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button id="login">Login</button>
+  <button id="drawbutton" style="display:none">Draw Mode</button>
+  <div id="colorPicker" class="closed">
+  <div id="pickerOpen" title="Show/hide color picker"></div>
+  <div id="colorPickerContent">
+    <div id="pickerSVG"></div>
+    <div id="selectedColorDisplay">
+      <span id="selectedColorSwatch"></span>
+      <span id="selectedColorName"></span>
+    </div>
+  </div>
+</div>
+  <div id="map"></div>
+  <script src="https://cdn.jsdelivr.net/npm/ol@latest/dist/ol.js"></script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

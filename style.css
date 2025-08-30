@@ -1,0 +1,122 @@
+html, body { margin: 0; padding: 0; height: 100%; }
+    #map { width: 100%; height: 100vh; }
+  
+    :root, :host {
+    --ol-background-color: white;
+    --ol-accent-background-color: #F5F5F5;
+    --ol-subtle-background-color: rgba(128, 128, 128, 0.25);
+    --ol-partial-background-color: rgba(255, 255, 255, 0.75);
+    --ol-foreground-color: #333333;
+    --ol-subtle-foreground-color: #666666;
+    --ol-brand-color: #00AAFF;
+    }
+
+    #drawbutton {
+      left: 10px;
+      bottom: 0px !important;
+      top: unset;
+      position: absolute;
+      z-index: 10;
+      border-radius: 2px 2px 0 0;
+      padding: 8px 16px;
+      background: #fff;
+      border: 1px solid #bbb;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 16px;
+    }
+
+    button {
+        display: block;
+        color: var(--ol-subtle-foreground-color) !important;
+        background-color: var(--ol-background-color);
+        border: none;
+        border-radius: 2px;
+    }
+    
+    span {
+        color: var(--ol-foreground-color) !important;
+    }
+
+    #colorPicker {
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      display: none;
+      position: fixed;
+      background: rgba(255,255,255,0.95);
+      padding: 12px 8px 8px 8px;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    #login {
+      right: 10px;
+      top: 10px;
+      position: fixed;
+      z-index: 102;
+      padding: 8px 16px;
+      background: #fff;
+      border: 1px solid #bbb;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 16px;
+    }
+
+    #colorPicker.closed #colorPickerContent {
+      display: none;
+      padding: 0 !important;
+    }
+
+    .closed {
+        padding: 0 !important;
+    }
+
+    #pickerOpen {
+      width: 28px;
+      height: 60px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid #bbb;
+      border-left: none;
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      z-index: 101;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 0 6px rgba(0,0,0,0.08);
+    }
+    #pickerOpen:after {
+      content: '';
+      display: block;
+      width: 10px;
+      height: 20px;
+      background: url('data:image/svg+xml;utf8,<svg width="10" height="20" xmlns="http://www.w3.org/2000/svg"><polygon points="0,10 10,0 10,20" fill="%23999"/></svg>') center/contain no-repeat;
+      opacity: 0.7;
+    }
+    #colorPicker.open #pickerOpen:after {
+      background: url('data:image/svg+xml;utf8,<svg width="10" height="20" xmlns="http://www.w3.org/2000/svg"><polygon points="10,10 0,0 0,20" fill="%23999"/></svg>') center/contain no-repeat;
+    }
+    #colorPickerContent {
+      padding: 12px 8px 8px 8px;
+    }
+
+    #selectedColorDisplay {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 15px;
+      user-select: text;
+    }
+
+    #selectedColorSwatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 2px;
+      border: 2px solid #888;
+      box-sizing: border-box;
+      display: inline-block;
+    }
